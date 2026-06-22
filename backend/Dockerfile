@@ -21,6 +21,7 @@ ENV PYTHONPATH=/app
 
 # 8. Security Best Practice: Run as a non-root system user
 RUN useradd -u 1001 appuser && chown -R appuser:appuser /app 
+USER appuser
 
 # 9. Startup command: launch uvicorn
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
